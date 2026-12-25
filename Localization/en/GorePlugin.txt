@@ -1,0 +1,47 @@
+# Components
+
+plGoreComponent;Gore
+plGoreComponent::Profile;Profile;What the character looks like inside and how much it takes to cut it up. The package has GoreHuman, GoreRobot, GoreCreature and GorePlain.
+plGoreComponent::ImportantCharacter;Important Character;Hits leave real holes at any distance. For bosses and characters in close-ups; others get painted wounds when they are far away.
+
+# Gore Profile
+
+plGoreProfile;Gore Profile
+plGoreProfile::FleshMaterial;Flesh Material;Drawn in holes and on stumps. A material with the shader GoreFlesh.
+plGoreProfile::BloodColor;Blood Color;Marks and pools. Wounds and drops take their colours from the flesh material.
+plGoreProfile::BloodAmount;Blood Amount;Scales the number of drops. 0 for characters that don't bleed.
+plGoreProfile::BloodMarks;Blood Marks;Decals for drops that land. One of them is picked at random.
+plGoreProfile::BloodPool;Blood Pool;Decal that grows under a dead body.
+plGoreProfile::MistAmount;Mist Amount;How much spray strong hits at close range throw out. 0 turns it off, 1 is already a lot.
+plGoreProfile::MistFullDistance;Mist Full Distance;Shots from up to this far away throw out all of it.
+plGoreProfile::MistEndDistance;Mist End Distance;Shots from farther away throw out none. In between it gets less and less.
+plGoreProfile::Toughness;Toughness;Above 1, wounds are smaller and limbs hold longer.
+plGoreProfile::LosesLimbs;Loses Limbs;Off: the character only gets wounds.
+plGoreProfile::DiesWithoutLeg;Dies Without Leg
+plGoreProfile::DiesWithoutHead;Dies Without Head
+
+# Platform Profile
+
+plGorePlatformConfig;Gore
+plGorePlatformConfig::Limbs;Limbs;Limbs come off.
+plGorePlatformConfig::Holes;Holes;Hits leave real holes. Off: they are painted on the skin.
+plGorePlatformConfig::Blood;Blood;Drops, marks and pools.
+plGorePlatformConfig::DamageAfterDeath;Damage After Death;Dead bodies can be cut up further.
+plGorePlatformConfig::ReplaceBloodColor;Replace Blood Color;Every character bleeds in the colour below, whatever its profile says.
+plGorePlatformConfig::BloodColor;Blood Color
+plGorePlatformConfig::HoleDistance;Hole Distance;Farther from the camera, hits are painted. Important characters always get holes.
+plGorePlatformConfig::MaxLooseLimbs;Max Loose Limbs;The oldest one goes when there are more.
+plGorePlatformConfig::MaxBloodMarks;Max Blood Marks;The oldest one goes when there are more.
+
+# Messages
+
+plMsgGoreHit;Gore Hit
+plMsgGoreHit::Range;Range;How far the shot travelled. Decides how much mist it throws out. Below 0, the distance to the camera counts instead.
+plMsgGoreLimbLost;Gore Limb Lost
+plGoreWoundKind::Bullet;Bullet
+plGoreWoundKind::Blade;Blade
+plGoreWoundKind::Blast;Blast
+plGoreLimbType::Arm;Arm
+plGoreLimbType::Leg;Leg
+plGoreLimbType::Head;Head
+plGoreLimbType::Other;Other

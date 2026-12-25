@@ -1,0 +1,30 @@
+Textures of plasma.gore that come from other authors
+====================================================
+
+All of them are published under CC0 1.0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/).
+CC0 asks for no credit. We thank the authors anyway.
+
+Changed for this package by Tools/MakeGoreTextures.py: the flesh textures only keep height and slope, scaled to
+1024 x 1024. The blood marks are cropped, turned, turned grey and scaled to 512 x 512.
+
+ambientCG (Lennart Demes), https://ambientcg.com, licence: https://docs.ambientcg.com/license/
+  Textures/Gore/MuscleAcross   Lava 005     https://ambientcg.com/a/Lava005
+  Textures/Gore/Burnt          Lava 003     https://ambientcg.com/a/Lava003
+  Textures/Gore/Marrow         Foam 003     https://ambientcg.com/a/Foam003
+  Textures/Gore/Bone           Sponge 003   https://ambientcg.com/a/Sponge003
+  Textures/Gore/RobotParts     Chip 005     https://ambientcg.com/a/Chip005
+
+3dtextures.me (Katsukagi), https://3dtextures.me, licence: https://3dtextures.me/about/
+  Textures/Gore/MuscleAlong    Organic Abstract 006   https://3dtextures.me/2022/01/27/organic-abstract-006/
+  Textures/Gore/Fat            Abstract Organic 003   https://3dtextures.me/2019/09/23/abstract-organic-003/
+  Textures/Gore/CreatureFlesh  Brain Matter 001       https://3dtextures.me/2017/12/15/brain-matter-001/
+
+Texture Ninja (Joost Vanhoutte), https://texture.ninja, licence: on the same site
+  Decals/Gore/BloodPool        BloodDrop02
+  Decals/Gore/BloodSmear       BloodFabric01
+  Decals/Gore/BloodDrops1      BloodDrop34
+  Decals/Gore/BloodDrops2      BloodDrop33
+  Decals/Gore/BloodFlung1      BloodSpatter01
+  Decals/Gore/BloodFlung2      BloodSpatter02
+
+Decals/Gore/BloodSplat1 to BloodSplat4 are our own, drawn by Tools/GenerateBloodMarks.mjs.

@@ -1,0 +1,94 @@
+HeaderV2
+{
+o
+{
+	Uuid %id{u4{17250118764406850216,5012427897507553277}}
+	s %t{"plAssetDocumentInfo"}
+	u3 %v{2}
+	s %n{"Header"}
+	p
+	{
+		s %AssetType{"CustomData"}
+		VarArray %Dependencies{}
+		Uuid %DocumentID{u4{17250118764406850216,5012427897507553277}}
+		u4 %Hash{6995624220352112428}
+		VarArray %MetaInfo{}
+		VarArray %Outputs{}
+		VarArray %PackageDeps
+		{
+			s{"{ ad082e02-80cb-41f0-a2fe-8442755414eb }"}
+			s{"{ 008a3264-ec79-4697-8132-3f77c8293fb1 }"}
+			s{"{ 3bac5480-cac4-41c5-8f7a-47b69f1ed89c }"}
+			s{"{ 59e7fb50-6426-4c63-9147-4f6a5ec54e43 }"}
+			s{"{ 54ff2705-ca09-4201-a22a-b3498984e386 }"}
+			s{"{ 2c4396b5-10d5-573e-8973-100110c586f9 }"}
+			s{"{ 27cc6eab-362a-56bf-9c6a-c2b7ef339bb3 }"}
+			s{"{ ac1aaefe-704c-5890-9861-2dc246847e3b }"}
+			s{"{ 2ca59114-ab55-5c56-94a2-7b9467d7e380 }"}
+			s{"{ 211d5df8-80bd-4684-83c8-0d0d41db5b10 }"}
+		}
+		VarArray %References{}
+	}
+}
+}
+Objects
+{
+o
+{
+	Uuid %id{u4{1888158009194852234,5197619352691500978}}
+	s %t{"plGoreProfile"}
+	u3 %v{1}
+	p
+	{
+		f %BloodAmount{0.5}
+		ColorGamma %BloodColor{u1{28,64,74,255}}
+		VarArray %BloodMarks
+		{
+			s{"{ 008a3264-ec79-4697-8132-3f77c8293fb1 }"}
+			s{"{ 3bac5480-cac4-41c5-8f7a-47b69f1ed89c }"}
+			s{"{ 59e7fb50-6426-4c63-9147-4f6a5ec54e43 }"}
+			s{"{ 54ff2705-ca09-4201-a22a-b3498984e386 }"}
+			s{"{ 2c4396b5-10d5-573e-8973-100110c586f9 }"}
+			s{"{ 27cc6eab-362a-56bf-9c6a-c2b7ef339bb3 }"}
+			s{"{ ac1aaefe-704c-5890-9861-2dc246847e3b }"}
+			s{"{ 2ca59114-ab55-5c56-94a2-7b9467d7e380 }"}
+		}
+		s %BloodPool{"{ 211d5df8-80bd-4684-83c8-0d0d41db5b10 }"}
+		b %DiesWithoutHead{1}
+		b %DiesWithoutLeg{1}
+		s %FleshMaterial{"{ ad082e02-80cb-41f0-a2fe-8442755414eb }"}
+		b %LosesLimbs{1}
+		f %MistAmount{0.7}
+		f %MistEndDistance{9}
+		f %MistFullDistance{2}
+		f %Toughness{1.6}
+	}
+}
+o
+{
+	Uuid %id{u4{2338628710136048292,5731438937718960398}}
+	s %t{"plCustomDataAssetProperties"}
+	u3 %v{1}
+	p
+	{
+		Uuid %Type{u4{1888158009194852234,5197619352691500978}}
+	}
+}
+o
+{
+	Uuid %id{u4{18096612296587978288,6449934965513159559}}
+	s %t{"plDocumentRoot"}
+	u3 %v{1}
+	s %n{"ObjectTree"}
+	p
+	{
+		VarArray %Children
+		{
+			Uuid{u4{2338628710136048292,5731438937718960398}}
+		}
+	}
+}
+}
+Types
+{
+}

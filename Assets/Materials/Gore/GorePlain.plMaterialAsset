@@ -1,0 +1,82 @@
+HeaderV2
+{
+o
+{
+	Uuid %id{u4{975650337970736571,5249045394943108451}}
+	s %t{"plAssetDocumentInfo"}
+	u3 %v{2}
+	s %n{"Header"}
+	p
+	{
+		s %AssetType{"Material"}
+		VarArray %Dependencies
+		{
+			s{"Shaders/Materials/Gore/GoreFlesh.plShader"}
+		}
+		Uuid %DocumentID{u4{975650337970736571,5249045394943108451}}
+		u4 %Hash{299135423155714194}
+		VarArray %MetaInfo{}
+		VarArray %Outputs{}
+		VarArray %PackageDeps{}
+		VarArray %References
+		{
+			s{"Shaders/Materials/Gore/GoreFlesh.plShader"}
+		}
+	}
+}
+}
+Objects
+{
+o
+{
+	Uuid %id{u4{18251039526523831700,5121606552043109945}}
+	s %t{"Shaders/Materials/Gore/GoreFlesh.plShader"}
+	u3 %v{2}
+	p
+	{
+		s %BLEND_MODE{"BLEND_MODE::BLEND_MODE_MASKED"}
+		s %SHADING_MODE{"SHADING_MODE::SHADING_MODE_LIT"}
+		b %TWO_SIDED{1}
+		Color %FleshColor{f{0x8FC2F53C,0x8FC2F53C,0x295C0F3D,0x0000803F}}
+		Color %FatColor{f{0x8FC2F53C,0x8FC2F53C,0x295C0F3D,0x0000803F}}
+		Color %BoneColor{f{0x8FC2F53C,0x8FC2F53C,0x295C0F3D,0x0000803F}}
+		Color %BloodColor{f{0x8FC2F53C,0x8FC2F53C,0x295C0F3D,0x0000803F}}
+		Color %BaseColor{f{0x8FC2F53C,0x8FC2F53C,0x295C0F3D,0x0000803F}}
+		f %Wetness{0x0000803E}
+		f %Glow{0}
+		f %Metallic{0}
+		f %Detail{0}
+	}
+}
+o
+{
+	Uuid %id{u4{10593601879323044231,5078823775221311954}}
+	s %t{"plMaterialAssetProperties"}
+	u3 %v{4}
+	p
+	{
+		s %BaseMaterial{""}
+		s %Shader{"Shaders/Materials/Gore/GoreFlesh.plShader"}
+		s %ShaderMode{"plMaterialShaderMode::File"}
+		Uuid %ShaderProperties{u4{18251039526523831700,5121606552043109945}}
+		s %Surface{""}
+	}
+}
+o
+{
+	Uuid %id{u4{18096612296587978288,6449934965513159559}}
+	s %t{"plDocumentRoot"}
+	u3 %v{1}
+	s %n{"ObjectTree"}
+	p
+	{
+		VarArray %Children
+		{
+			Uuid{u4{10593601879323044231,5078823775221311954}}
+		}
+	}
+}
+}
+Types
+{
+}

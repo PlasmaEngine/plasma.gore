@@ -1,0 +1,19 @@
+// for a description of the options see:
+// Code/EditorPlugins/Assets/EditorPluginAssets/Assets.plPluginBundle
+
+PluginInfo
+{
+	string %DisplayName{"Character Gore"}
+	string %Category{"Gameplay"}
+	string %MinEngineVersion{"0.14.5"}
+	string %MaxEngineVersion{""}
+	string %Description{"Wounds, real holes, lost limbs and blood for skinned characters, made at run time from the characters as they are."}
+	string %EditorPlugins{}
+	string %EditorEnginePlugins{}
+	string %RuntimePlugins{"plGorePlugin"}
+	string %PackageDependencies{}
+	string %RequiredPlugins{"Jolt"}
+	string %ExclusiveFeatures{}
+	string %EnabledInTemplates{}
+	string %PlasmaBuildTargetName{"GorePlugin"}
+}

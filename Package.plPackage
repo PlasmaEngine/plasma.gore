@@ -1,0 +1,46 @@
+// plasma.gore — wounds, real holes, lost limbs and blood for skinned characters. Needs no work per character: where a
+// limb can be cut and what is inside follows from the skeleton and the skin.
+//
+// The AUTHORED manifest, kept in source next to the plugin. Component hashes and sizes are NOT
+// here: the packaging step computes those and emits them into the published manifest.
+//
+// Field reference and validation rules: Docs/PluginPackageManagerPlan.html §05.
+
+PackageInfo
+{
+	string %Id{"plasma.gore"}
+	string %Version{"0.1.0"}
+	string %Publisher{"PlasmaTechnology"}
+	string %License{"MIT"}
+	string %Homepage{"https://plasmagameengine.com"}
+
+	string %MinEngineVersion{"0.14.5"}
+	string %MaxEngineVersion{""}
+	string %AbiTag{"win64-msvc19-0.14.5-abi22-dev"}
+
+	string %DisplayName{"Character Gore"}
+	string %Category{"Gameplay"}
+	string %Description{"Wounds, real holes, lost limbs and blood for skinned characters, without any extra work on the characters. Add one component to a character: the package reads the skeleton and the skin, finds the places where limbs can be cut and fills cuts with fat, muscle and bone. Every cut is made at run time in the width, length and depth of the hit.
+
+Ready styles for humans, robots, creatures and a plain one without anything red. Players get a Gore setting with Off, Reduced and Full, and each platform profile can rule out lost limbs, holes or blood, or change the blood colour."}
+
+	string %EditorPlugins{}
+	string %EditorEnginePlugins{}
+	string %RuntimePlugins{"plGorePlugin"}
+	string %PackageDependencies{}
+
+	// ragdolls and hitboxes that lose joints, loose limbs that fall
+	Requires { string %Id{"plasma.jolt"} string %Range{"^1.7"} }
+
+	// ---- assets ---------------------------------------------------------------
+	// The four styles with their materials, the flesh shader, blood decals and the viewport icon.
+	Mount { string %Path{"Assets"} string %RootName{"plasma.gore"} bool %Writable{false} }
+
+	Localization { string %Path{"Localization"} }
+
+	Component { string %Name{"assets"} string %Platform{"any"} }
+	Component { string %Name{"manifest"} string %Platform{"any"} }
+	Component { string %Name{"runtime-win64"} string %Platform{"win64"} }
+	Component { string %Name{"runtime-linux64"} string %Platform{"linux64"} }
+	Component { string %Name{"localization"} string %Platform{"any"} }
+}

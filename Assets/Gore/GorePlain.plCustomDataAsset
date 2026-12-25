@@ -1,0 +1,74 @@
+HeaderV2
+{
+o
+{
+	Uuid %id{u4{6338756326626216607,5706313225761889991}}
+	s %t{"plAssetDocumentInfo"}
+	u3 %v{2}
+	s %n{"Header"}
+	p
+	{
+		s %AssetType{"CustomData"}
+		VarArray %Dependencies{}
+		Uuid %DocumentID{u4{6338756326626216607,5706313225761889991}}
+		u4 %Hash{55662045516934150}
+		VarArray %MetaInfo{}
+		VarArray %Outputs{}
+		VarArray %PackageDeps
+		{
+			s{"{ df7be563-5af9-48d8-bb4d-bc2bd0348a0d }"}
+		}
+		VarArray %References{}
+	}
+}
+}
+Objects
+{
+o
+{
+	Uuid %id{u4{9674472182000480673,5735329267182798923}}
+	s %t{"plGoreProfile"}
+	u3 %v{1}
+	p
+	{
+		f %BloodAmount{0}
+		ColorGamma %BloodColor{u1{48,48,53,255}}
+		VarArray %BloodMarks
+		{
+		}
+		s %BloodPool{""}
+		b %DiesWithoutHead{1}
+		b %DiesWithoutLeg{1}
+		s %FleshMaterial{"{ df7be563-5af9-48d8-bb4d-bc2bd0348a0d }"}
+		b %LosesLimbs{1}
+		f %Toughness{1}
+	}
+}
+o
+{
+	Uuid %id{u4{5954273432038829980,4990830114873407796}}
+	s %t{"plCustomDataAssetProperties"}
+	u3 %v{1}
+	p
+	{
+		Uuid %Type{u4{9674472182000480673,5735329267182798923}}
+	}
+}
+o
+{
+	Uuid %id{u4{18096612296587978288,6449934965513159559}}
+	s %t{"plDocumentRoot"}
+	u3 %v{1}
+	s %n{"ObjectTree"}
+	p
+	{
+		VarArray %Children
+		{
+			Uuid{u4{5954273432038829980,4990830114873407796}}
+		}
+	}
+}
+}
+Types
+{
+}
