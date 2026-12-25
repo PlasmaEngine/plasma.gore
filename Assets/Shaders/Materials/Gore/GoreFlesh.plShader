@@ -1,0 +1,330 @@
+[PLATFORMS]
+ALL
+
+[PERMUTATIONS]
+
+BLEND_MODE
+RENDER_PASS
+PATH_TRACED_LIGHTING
+PROBE_DIRECT_LIGHTING
+PROBE_DIRECT_LIGHTING_SELECTED
+RESTIR_DIRECT_LIGHTING
+SHADING_MODE
+TWO_SIDED
+FLIP_WINDING
+FORWARD_PASS_WRITE_DEPTH
+MSAA
+CAMERA_MODE
+SHADING_QUALITY
+VERTEX_SKINNING
+VERTEX_PREV_POSITION
+VERTEX_COLORS
+GAMEOBJECT_VELOCITY
+VELOCITY_OUTPUT
+MEGAA_VIS_OUTPUT
+
+[MATERIALPARAMETER]
+
+// Wounds, stumps, bone and blood of plasma.gore. Everything is placed by the positions in the flesh mesh, so one material
+// covers every wound of every character. Painted wounds need BLEND_MODE_MASKED: the shader cuts out where the skin below
+// shows. The textures only hold structure, slope and height; see GoreTextures.h.
+Permutation BLEND_MODE;
+Permutation SHADING_MODE;
+Permutation TWO_SIDED;
+
+Color FleshColor @Default(Color(0.2, 0.0135, 0.0105)) @Group("Flesh");
+Color FatColor @Default(Color(0.62, 0.36, 0.14)) @Group("Flesh");
+Color BoneColor @Default(Color(0.68, 0.56, 0.41)) @Group("Flesh");
+Color BloodColor @Default(Color(0.1, 0.003, 0.0025)) @Group("Flesh");
+float Wetness @Default(0.85) @Clamp(0.0, 1.0) @Group("Flesh");
+float Glow @Default(0.0) @Clamp(0.0, 1.0) @Group("Flesh") @Suffix("emits BloodColor");
+float Metallic @Default(0.0) @Clamp(0.0, 1.0) @Group("Flesh") @Suffix("of everything that is not blood or fat");
+float Detail @Default(1.0) @Clamp(0.0, 1.0) @Group("Flesh") @Suffix("0 = flat colours");
+bool UseTextures @Default(false) @Group("Textures") @Suffix("off = computed structure");
+Texture2D MuscleAcross @Group("Textures");
+Texture2D MuscleAlong @Group("Textures");
+Texture2D FatTexture @Group("Textures");
+Texture2D BoneTexture @Group("Textures");
+Texture2D MarrowTexture @Group("Textures");
+Texture2D BurntTexture @Group("Textures");
+Color BaseColor @Default(Color(0.12, 0.008, 0.0065)) @Group("Ray Tracing") @Suffix("flat colour of the wounds in ray traced reflections and GI");
+
+[MATERIALCONFIG]
+
+#include <Shaders/Materials/MaterialConfig.h>
+
+[RENDERSTATE]
+
+#include <Shaders/Materials/MaterialState.h>
+
+[MATERIALCONSTANTS]
+
+COLOR4F(FleshColor);
+COLOR4F(FatColor);
+COLOR4F(BoneColor);
+COLOR4F(BloodColor);
+COLOR4F(BaseColor);
+FLOAT1(Wetness);
+FLOAT1(Glow);
+FLOAT1(Metallic);
+FLOAT1(Detail);
+BOOL1(UseTextures);
+
+[VERTEXSHADER]
+
+#define USE_NORMAL
+#define USE_TEXCOORD0
+#define USE_VERTEX_DEPTH_BIAS
+// The colour pass only draws where its depth equals the depth pass to the last bit.
+#define USE_PRECISE_POSITION
+
+#if VERTEX_COLORS == TRUE
+  #define USE_COLOR0
+#endif
+
+#if GAMEOBJECT_VELOCITY
+  #define USE_VELOCITY
+#endif
+
+#if VERTEX_SKINNING
+  #define USE_SKINNING
+#endif
+
+#if RENDER_PASS == RENDER_PASS_EDITOR
+  #define USE_DEBUG_INTERPOLATOR
+#endif
+
+#include <Shaders/Materials/MaterialVertexShader.h>
+#include <Shaders/Materials/Gore/GoreNoise.h>
+#include <Shaders/Materials/Gore/GoreTypes.h>
+
+// The painted shell lies less than a millimetre above the skin; from afar that is less than the depth buffer resolves.
+float GetVertexDepthBias()
+{
+#if VERTEX_COLORS == TRUE
+  const int iKind = GoreKind(G.Input.TexCoord0);
+  return iKind >= GORE_PUNCTURE && iKind <= GORE_SOAK ? -0.5 : 0.0;
+#else
+  return 0.0;
+#endif
+}
+
+VS_OUT main(VS_IN Input)
+{
+  VS_OUT Output = FillVertexData(Input);
+
+#if VERTEX_COLORS == TRUE
+  // Soaked bands have no pattern coordinate of their own along the edge: a value per vertex makes their border uneven.
+  if (GoreKind(Input.TexCoord0) == GORE_SOAK)
+  {
+    Output.TexCoord0.y = GoreHash(int3(int(Input.VertexID), 71, 13));
+  }
+#endif
+
+  return Output;
+}
+
+[PIXELSHADER]
+
+#define USE_NORMAL
+#define USE_TEXCOORD0
+#define USE_SIMPLE_MATERIAL_MODEL
+#define USE_MATERIAL_EMISSIVE
+#define USE_MATERIAL_OCCLUSION
+#define MATERIAL_OCCLUSION_NO_VIEW_FADE
+#define USE_TWO_SIDED_LIGHTING
+#define USE_FOG
+
+#if VERTEX_COLORS == TRUE
+  #define USE_COLOR0
+#endif
+
+// The mist of a strong hit is drawn with a see-through copy of the material, see plGoreLook.
+#if VERTEX_COLORS == TRUE && BLEND_MODE == BLEND_MODE_TRANSPARENT
+  #define GORE_WITH_MIST
+#else
+  // Marks on a wall don't belong on the mist in front of it.
+  #define USE_DECALS
+#endif
+
+#if GAMEOBJECT_VELOCITY
+  #define USE_VELOCITY
+#endif
+
+#if RENDER_PASS == RENDER_PASS_EDITOR
+  #define USE_DEBUG_INTERPOLATOR
+#endif
+
+#include <Shaders/Materials/Gore/GoreTypes.h>
+
+// The surface is evaluated once per pixel; the material functions below read the result.
+#define CUSTOM_GLOBALS       \
+  plGoreSurfaceData Surface; \
+  float2 HeightDelta;
+
+#include <Shaders/Materials/MaterialPixelShader.h>
+#include <Shaders/Materials/Gore/GoreMist.h>
+#include <Shaders/Materials/Gore/GoreSurface.h>
+
+// World metres per unit of the point's position.
+float GoreUnit(float3 vDx, float3 vDy, float3 vWorldDx, float3 vWorldDy)
+{
+  return length(float2(length(vWorldDx), length(vWorldDy))) / max(length(float2(length(vDx), length(vDy))), 1.0e-7);
+}
+
+#if defined(GORE_WITH_MIST)
+
+plGoreSurfaceData GoreMistInAir()
+{
+  const float3x3 mToWorld = TransformToRotation(GetInstanceData().ObjectToWorld);
+  const float3 vFromCamera = G.Input.WorldPosition - GetCameraPosition();
+  const float3 vPoint = GoreToBall(mToWorld, G.Input.WorldPosition - TransformToPosition(GetInstanceData().ObjectToWorld).xyz);
+
+  plGoreSurfaceData result = GoreMist(GetMaterialData(BloodColor).rgb, GorePuffFromInstance(GetInstanceData().Color), vPoint, normalize(GoreToBall(mToWorld, vFromCamera)));
+
+  // It neither covers the whole view when it flies into the camera nor ends in a line where it touches something.
+  result.Coverage *= saturate((length(vFromCamera) - 0.2) * 2.5);
+#if RENDER_PASS == RENDER_PASS_FORWARD
+  // More than half of the pixels lie in the holes or around the cloud. They don't need any light.
+  if (result.Coverage * GetInstanceData().Color.a < 1.0 / 512.0)
+    discard;
+
+  result.Coverage *= DepthFade(G.Input.Position.xyw, 0.08);
+#endif
+
+  return result;
+}
+
+#endif
+
+void FillCustomGlobals()
+{
+#if defined(GORE_WITH_MIST)
+  [branch]
+  if (GoreKind(G.Input.TexCoord0) == GORE_MIST)
+  {
+    G.Surface = GoreMistInAir();
+    G.HeightDelta = float2(0.0, 0.0);
+    return;
+  }
+#endif
+
+  // A mesh that carries no wound data, such as a material preview: all layers, from the skin on top to the depth below.
+  int iKind = GORE_FLESH;
+  const float3 vLocal = G.Input.WorldPosition - TransformToPosition(GetInstanceData().ObjectToWorld).xyz;
+
+  plGorePoint pt;
+  pt.Position = vLocal * 0.35;
+  pt.Value = saturate(0.6 + 0.42 * normalize(vLocal + float3(0.0, 0.0, 1.0e-5)).z);
+  pt.Fresh = 1.0;
+
+#if defined(USE_COLOR0)
+  const int iWoundKind = GoreKind(G.Input.TexCoord0);
+  if (iWoundKind >= 0)
+  {
+    iKind = iWoundKind;
+    pt.Position = G.Input.Color0.xyz;
+    pt.Value = G.Input.TexCoord0.y;
+    pt.Fresh = saturate(G.Input.Color0.w);
+  }
+#endif
+
+  // Placement along a soaked band is in metres, its distance from the edge is not.
+  const float3 vMeasured = iKind == GORE_SOAK ? float3(0.0, pt.Position.yz) : pt.Position;
+  const float3 vDx = ddx(vMeasured);
+  const float3 vDy = ddy(vMeasured);
+  const float3 vWorldDx = ddx(G.Input.WorldPosition);
+  const float3 vWorldDy = ddy(G.Input.WorldPosition);
+
+  pt.Dx = vDx;
+  pt.Dy = vDy;
+  pt.Facing = GoreFacing(normalize(GoreBindNormal(normalize(G.Input.Normal), vWorldDx, vWorldDy, vDx, vDy) + float3(0.0, 0.0, 1.0e-5)));
+  pt.Pixel = max(length(vDx), length(vDy));
+  pt.Unit = min(GoreUnit(vDx, vDy, vWorldDx, vWorldDy), 1.0);
+
+  plGoreStyle style;
+  style.Flesh = GetMaterialData(FleshColor).rgb;
+  style.Fat = GetMaterialData(FatColor).rgb;
+  style.Bone = GetMaterialData(BoneColor).rgb;
+  style.Blood = GetMaterialData(BloodColor).rgb;
+  style.Wetness = GetMaterialData(Wetness);
+  style.Detail = GetMaterialData(Detail);
+  style.Textures = GetMaterialData(UseTextures);
+
+  G.Surface = GoreSurface(iKind, style, pt);
+  G.HeightDelta = float2(dot(G.Surface.Bump, vDx), dot(G.Surface.Bump, vDy));
+}
+
+// Bends the vertex normal by the height the surface gains from pixel to pixel [Mikkelsen 2010].
+float3 GetNormal()
+{
+  const float3 vNormal = normalize(G.Input.Normal);
+  const float3 vWorldDx = ddx(G.Input.WorldPosition);
+  const float3 vWorldDy = ddy(G.Input.WorldPosition);
+
+  const float3 vAcrossY = cross(vWorldDy, vNormal);
+  const float3 vAcrossX = cross(vNormal, vWorldDx);
+  const float fArea = dot(vWorldDx, vAcrossY);
+
+  float3 vSlope = (G.HeightDelta.x * vAcrossY + G.HeightDelta.y * vAcrossX) * (fArea < 0.0 ? -1.0 : 1.0) / max(abs(fArea), 1.0e-12);
+
+  // A pixel at a grazing angle or a stretched triangle must not turn the normal away from the surface.
+  const float fSlope = length(vSlope);
+  vSlope *= min(1.0, 1.6 / max(fSlope, 1.0e-6));
+
+  return normalize(vNormal - vSlope);
+}
+
+float3 GetBaseColor()
+{
+#if defined(GORE_WITH_MIST)
+  // Its instance colour is no colour, see GoreMist.h.
+  if (GoreKind(G.Input.TexCoord0) == GORE_MIST)
+    return G.Surface.Color;
+#endif
+
+  return G.Surface.Color * GetInstanceData().Color.rgb;
+}
+
+float GetMetallic()
+{
+  return G.Surface.Metal * GetMaterialData(Metallic);
+}
+
+float GetReflectance()
+{
+  return 0.5;
+}
+
+float GetRoughness()
+{
+  return G.Surface.Roughness;
+}
+
+float GetOcclusion()
+{
+  return G.Surface.Occlusion;
+}
+
+float3 GetEmissiveColor()
+{
+  const float3 vBlood = GetMaterialData(BloodColor).rgb;
+  const float3 vHue = vBlood / max(max(vBlood.r, max(vBlood.g, vBlood.b)), 1.0e-4);
+
+  // Two stops above the exposure's middle grey at full strength, whatever the light level.
+  return vHue * (GetMaterialData(Glow) * G.Surface.Glow * EmissiveNits(2.0, 2));
+}
+
+// The border of a painted wound is dithered. The pattern follows the jitter of temporal anti-aliasing, so it averages out
+// there and stands still without it. The object's own colour alpha dissolves the whole surface.
+float GetOpacity()
+{
+  const float fCoverage = G.Surface.Coverage * GetInstanceData().Color.a;
+
+#if BLEND_MODE == BLEND_MODE_MASKED
+  const float fJitter = dot(TAAJitterCurrent * ViewportSize.xy, float2(0.7548777, 0.5698403));
+  return fCoverage - (0.01 + 0.98 * frac(InterleavedGradientNoise(G.Input.Position.xy) + fJitter));
+#else
+  return fCoverage;
+#endif
+}
