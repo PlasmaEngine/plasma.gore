@@ -1,0 +1,67 @@
+HeaderV2
+{
+o
+{
+	Uuid %id{u4{9287503696440828564,6653693881796104468}}
+	s %t{"plAssetDocumentInfo"}
+	u3 %v{2}
+	s %n{"Header"}
+	p
+	{
+		s %AssetType{"Decal"}
+		VarArray %Dependencies
+		{
+			s{"Decals/Gore/BloodFlung2_D.png"}
+			s{"Decals/Gore/BloodFlung2_N.png"}
+			s{"Decals/Gore/BloodFlung2_ORM.png"}
+		}
+		Uuid %DocumentID{u4{9287503696440828564,6653693881796104468}}
+		u4 %Hash{12486157283976806201}
+		VarArray %MetaInfo{}
+		VarArray %Outputs{}
+		VarArray %PackageDeps{}
+		VarArray %References
+		{
+			s{"Decals/Gore/BloodFlung2_D.png"}
+			s{"Decals/Gore/BloodFlung2_N.png"}
+			s{"Decals/Gore/BloodFlung2_ORM.png"}
+		}
+	}
+}
+}
+Objects
+{
+o
+{
+	Uuid %id{u4{7908049959635790006,6335511679710286675}}
+	s %t{"plDecalAssetProperties"}
+	u3 %v{3}
+	p
+	{
+		s %AlphaMask{""}
+		s %BaseColor{"Decals/Gore/BloodFlung2_D.png"}
+		b %BlendModeColorize{0}
+		s %Emissive{""}
+		s %Mode{"plDecalMode::BaseColorNormalORM"}
+		s %Normal{"Decals/Gore/BloodFlung2_N.png"}
+		s %ORM{"Decals/Gore/BloodFlung2_ORM.png"}
+	}
+}
+o
+{
+	Uuid %id{u4{18096612296587978288,6449934965513159559}}
+	s %t{"plDocumentRoot"}
+	u3 %v{1}
+	s %n{"ObjectTree"}
+	p
+	{
+		VarArray %Children
+		{
+			Uuid{u4{7908049959635790006,6335511679710286675}}
+		}
+	}
+}
+}
+Types
+{
+}

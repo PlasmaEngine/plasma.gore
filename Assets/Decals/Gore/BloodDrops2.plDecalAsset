@@ -1,0 +1,67 @@
+HeaderV2
+{
+o
+{
+	Uuid %id{u4{12941995058852424348,6250774362497773227}}
+	s %t{"plAssetDocumentInfo"}
+	u3 %v{2}
+	s %n{"Header"}
+	p
+	{
+		s %AssetType{"Decal"}
+		VarArray %Dependencies
+		{
+			s{"Decals/Gore/BloodDrops2_D.png"}
+			s{"Decals/Gore/BloodDrops2_N.png"}
+			s{"Decals/Gore/BloodDrops2_ORM.png"}
+		}
+		Uuid %DocumentID{u4{12941995058852424348,6250774362497773227}}
+		u4 %Hash{3033649686630452330}
+		VarArray %MetaInfo{}
+		VarArray %Outputs{}
+		VarArray %PackageDeps{}
+		VarArray %References
+		{
+			s{"Decals/Gore/BloodDrops2_D.png"}
+			s{"Decals/Gore/BloodDrops2_N.png"}
+			s{"Decals/Gore/BloodDrops2_ORM.png"}
+		}
+	}
+}
+}
+Objects
+{
+o
+{
+	Uuid %id{u4{18044729116043284616,6395479963840163284}}
+	s %t{"plDecalAssetProperties"}
+	u3 %v{3}
+	p
+	{
+		s %AlphaMask{""}
+		s %BaseColor{"Decals/Gore/BloodDrops2_D.png"}
+		b %BlendModeColorize{0}
+		s %Emissive{""}
+		s %Mode{"plDecalMode::BaseColorNormalORM"}
+		s %Normal{"Decals/Gore/BloodDrops2_N.png"}
+		s %ORM{"Decals/Gore/BloodDrops2_ORM.png"}
+	}
+}
+o
+{
+	Uuid %id{u4{18096612296587978288,6449934965513159559}}
+	s %t{"plDocumentRoot"}
+	u3 %v{1}
+	s %n{"ObjectTree"}
+	p
+	{
+		VarArray %Children
+		{
+			Uuid{u4{18044729116043284616,6395479963840163284}}
+		}
+	}
+}
+}
+Types
+{
+}

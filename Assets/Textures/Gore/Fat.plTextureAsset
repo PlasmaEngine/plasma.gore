@@ -1,0 +1,66 @@
+HeaderV2
+{
+o
+{
+	Uuid %id{u4{5882624629238458771,6259081814704223052}}
+	s %t{"plAssetDocumentInfo"}
+	u3 %v{2}
+	s %n{"Header"}
+	p
+	{
+		s %AssetType{"Texture 2D"}
+		VarArray %Dependencies
+		{
+			s{"Textures/Gore/Fat.png"}
+		}
+		Uuid %DocumentID{u4{5882624629238458771,6259081814704223052}}
+		u4 %Hash{467016538955212017}
+		VarArray %MetaInfo{}
+		VarArray %Outputs{}
+		VarArray %PackageDeps{}
+		VarArray %References
+		{
+			s{"Textures/Gore/Fat.png"}
+		}
+	}
+}
+}
+Objects
+{
+o
+{
+	Uuid %id{u4{1723288362547762320,6295065975453928794}}
+	s %t{"plTextureAssetProperties"}
+	u3 %v{6}
+	p
+	{
+		s %AddressModeU{"plImageAddressMode::Repeat"}
+		s %AddressModeV{"plImageAddressMode::Repeat"}
+		s %AddressModeW{"plImageAddressMode::Repeat"}
+		s %ChannelMapping{"plTexture2DChannelMappingEnum::RGB1"}
+		s %CompressionMode{"plTexConvCompressionMode::Medium"}
+		b %DilateColor{0}
+		s %Input1{"Textures/Gore/Fat.png"}
+		s %MipmapMode{"plTexConvMipmapMode::Kaiser"}
+		s %TextureFilter{"plTextureFilterSetting::DefaultQuality"}
+		s %Usage{"plTexConvUsage::Linear"}
+	}
+}
+o
+{
+	Uuid %id{u4{18096612296587978288,6449934965513159559}}
+	s %t{"plDocumentRoot"}
+	u3 %v{1}
+	s %n{"ObjectTree"}
+	p
+	{
+		VarArray %Children
+		{
+			Uuid{u4{1723288362547762320,6295065975453928794}}
+		}
+	}
+}
+}
+Types
+{
+}

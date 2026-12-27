@@ -1,0 +1,66 @@
+HeaderV2
+{
+o
+{
+	Uuid %id{u4{2374398991378652308,6128902826557356160}}
+	s %t{"plAssetDocumentInfo"}
+	u3 %v{2}
+	s %n{"Header"}
+	p
+	{
+		s %AssetType{"Texture 2D"}
+		VarArray %Dependencies
+		{
+			s{"Textures/Gore/MuscleAlong.png"}
+		}
+		Uuid %DocumentID{u4{2374398991378652308,6128902826557356160}}
+		u4 %Hash{71270717088955891}
+		VarArray %MetaInfo{}
+		VarArray %Outputs{}
+		VarArray %PackageDeps{}
+		VarArray %References
+		{
+			s{"Textures/Gore/MuscleAlong.png"}
+		}
+	}
+}
+}
+Objects
+{
+o
+{
+	Uuid %id{u4{11535638887121749144,6640550978352483601}}
+	s %t{"plTextureAssetProperties"}
+	u3 %v{6}
+	p
+	{
+		s %AddressModeU{"plImageAddressMode::Repeat"}
+		s %AddressModeV{"plImageAddressMode::Repeat"}
+		s %AddressModeW{"plImageAddressMode::Repeat"}
+		s %ChannelMapping{"plTexture2DChannelMappingEnum::RGB1"}
+		s %CompressionMode{"plTexConvCompressionMode::Medium"}
+		b %DilateColor{0}
+		s %Input1{"Textures/Gore/MuscleAlong.png"}
+		s %MipmapMode{"plTexConvMipmapMode::Kaiser"}
+		s %TextureFilter{"plTextureFilterSetting::DefaultQuality"}
+		s %Usage{"plTexConvUsage::Linear"}
+	}
+}
+o
+{
+	Uuid %id{u4{18096612296587978288,6449934965513159559}}
+	s %t{"plDocumentRoot"}
+	u3 %v{1}
+	s %n{"ObjectTree"}
+	p
+	{
+		VarArray %Children
+		{
+			Uuid{u4{11535638887121749144,6640550978352483601}}
+		}
+	}
+}
+}
+Types
+{
+}

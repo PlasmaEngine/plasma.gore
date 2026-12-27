@@ -1,0 +1,66 @@
+HeaderV2
+{
+o
+{
+	Uuid %id{u4{9368337693794521515,6504026503481123082}}
+	s %t{"plAssetDocumentInfo"}
+	u3 %v{2}
+	s %n{"Header"}
+	p
+	{
+		s %AssetType{"Texture 2D"}
+		VarArray %Dependencies
+		{
+			s{"Textures/Gore/CreatureFlesh.png"}
+		}
+		Uuid %DocumentID{u4{9368337693794521515,6504026503481123082}}
+		u4 %Hash{6322002259750512375}
+		VarArray %MetaInfo{}
+		VarArray %Outputs{}
+		VarArray %PackageDeps{}
+		VarArray %References
+		{
+			s{"Textures/Gore/CreatureFlesh.png"}
+		}
+	}
+}
+}
+Objects
+{
+o
+{
+	Uuid %id{u4{17311646010186733246,6624083328367474420}}
+	s %t{"plTextureAssetProperties"}
+	u3 %v{6}
+	p
+	{
+		s %AddressModeU{"plImageAddressMode::Repeat"}
+		s %AddressModeV{"plImageAddressMode::Repeat"}
+		s %AddressModeW{"plImageAddressMode::Repeat"}
+		s %ChannelMapping{"plTexture2DChannelMappingEnum::RGB1"}
+		s %CompressionMode{"plTexConvCompressionMode::Medium"}
+		b %DilateColor{0}
+		s %Input1{"Textures/Gore/CreatureFlesh.png"}
+		s %MipmapMode{"plTexConvMipmapMode::Kaiser"}
+		s %TextureFilter{"plTextureFilterSetting::DefaultQuality"}
+		s %Usage{"plTexConvUsage::Linear"}
+	}
+}
+o
+{
+	Uuid %id{u4{18096612296587978288,6449934965513159559}}
+	s %t{"plDocumentRoot"}
+	u3 %v{1}
+	s %n{"ObjectTree"}
+	p
+	{
+		VarArray %Children
+		{
+			Uuid{u4{17311646010186733246,6624083328367474420}}
+		}
+	}
+}
+}
+Types
+{
+}

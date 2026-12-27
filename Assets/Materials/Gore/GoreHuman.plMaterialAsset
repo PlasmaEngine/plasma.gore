@@ -1,0 +1,103 @@
+HeaderV2
+{
+o
+{
+	Uuid %id{u4{9177458056092477323,4771530909552958142}}
+	s %t{"plAssetDocumentInfo"}
+	u3 %v{2}
+	s %n{"Header"}
+	p
+	{
+		s %AssetType{"Material"}
+		VarArray %Dependencies
+		{
+			s{"Shaders/Materials/Gore/GoreFlesh.plShader"}
+		}
+		Uuid %DocumentID{u4{9177458056092477323,4771530909552958142}}
+		u4 %Hash{2971915482467289222}
+		VarArray %MetaInfo{}
+		VarArray %Outputs{}
+		VarArray %PackageDeps
+		{
+			s{"{ 344cab00-d7d9-5ba6-a963-2f95445f8eee }"}
+			s{"{ 998d734c-b9bf-56dc-93e9-b8ccee47a351 }"}
+			s{"{ ae9ac221-ee4d-5a33-90da-b02685b16921 }"}
+			s{"{ c646a719-07cf-502f-96d0-f7bc66c23cba }"}
+			s{"{ d674174d-c149-5449-b0f3-afe94e68ead7 }"}
+			s{"{ ffd6b880-3ca5-550e-949c-2b744d8ff320 }"}
+		}
+		VarArray %References
+		{
+			s{"Shaders/Materials/Gore/GoreFlesh.plShader"}
+			s{"{ 344cab00-d7d9-5ba6-a963-2f95445f8eee }"}
+			s{"{ 998d734c-b9bf-56dc-93e9-b8ccee47a351 }"}
+			s{"{ ae9ac221-ee4d-5a33-90da-b02685b16921 }"}
+			s{"{ c646a719-07cf-502f-96d0-f7bc66c23cba }"}
+			s{"{ d674174d-c149-5449-b0f3-afe94e68ead7 }"}
+			s{"{ ffd6b880-3ca5-550e-949c-2b744d8ff320 }"}
+		}
+	}
+}
+}
+Objects
+{
+o
+{
+	Uuid %id{u4{17393271332714796466,4846356586272378465}}
+	s %t{"Shaders/Materials/Gore/GoreFlesh.plShader"}
+	u3 %v{2}
+	p
+	{
+		s %BLEND_MODE{"BLEND_MODE::BLEND_MODE_MASKED"}
+		s %SHADING_MODE{"SHADING_MODE::SHADING_MODE_LIT"}
+		b %TWO_SIDED{1}
+		Color %FleshColor{f{0xCDCC4C3E,0x1B2F5D3C,0x31082C3C,0x0000803F}}
+		Color %FatColor{f{0x52B81E3F,0xEC51B83E,0x295C0F3E,0x0000803F}}
+		Color %BoneColor{f{0x7B142E3F,0x295C0F3F,0x85EBD13E,0x0000803F}}
+		Color %BloodColor{f{0xCDCCCC3D,0xA69B443B,0x0AD7233B,0x0000803F}}
+		Color %BaseColor{f{0x8FC2F53D,0x6F12033C,0xF4FDD43B,0x0000803F}}
+		f %Wetness{0x9A99593F}
+		f %Glow{0}
+		f %Metallic{0}
+		f %Detail{0x0000803F}
+		b %UseTextures{1}
+		s %MuscleAcross{"{ 344cab00-d7d9-5ba6-a963-2f95445f8eee }"}
+		s %MuscleAlong{"{ ffd6b880-3ca5-550e-949c-2b744d8ff320 }"}
+		s %FatTexture{"{ 998d734c-b9bf-56dc-93e9-b8ccee47a351 }"}
+		s %BoneTexture{"{ ae9ac221-ee4d-5a33-90da-b02685b16921 }"}
+		s %MarrowTexture{"{ c646a719-07cf-502f-96d0-f7bc66c23cba }"}
+		s %BurntTexture{"{ d674174d-c149-5449-b0f3-afe94e68ead7 }"}
+	}
+}
+o
+{
+	Uuid %id{u4{7835888115099850675,5513615351628460014}}
+	s %t{"plMaterialAssetProperties"}
+	u3 %v{4}
+	p
+	{
+		s %BaseMaterial{""}
+		s %Shader{"Shaders/Materials/Gore/GoreFlesh.plShader"}
+		s %ShaderMode{"plMaterialShaderMode::File"}
+		Uuid %ShaderProperties{u4{17393271332714796466,4846356586272378465}}
+		s %Surface{""}
+	}
+}
+o
+{
+	Uuid %id{u4{18096612296587978288,6449934965513159559}}
+	s %t{"plDocumentRoot"}
+	u3 %v{1}
+	s %n{"ObjectTree"}
+	p
+	{
+		VarArray %Children
+		{
+			Uuid{u4{7835888115099850675,5513615351628460014}}
+		}
+	}
+}
+}
+Types
+{
+}
